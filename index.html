@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tessa's Mall — Premium Fashion Store</title>
+  <meta name="description" content="Discover trendy fashion for Women, Men & Kids at Tessa's Mall. Shop with easy WhatsApp checkout.">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Tessa's Mall</a>
+      
+      <nav class="nav">
+        <a href="#" class="active" data-category="all">Home</a>
+        <a href="#" data-category="Women">Women</a>
+        <a href="#" data-category="Men">Men</a>
+        <a href="#" data-category="Kids">Kids</a>
+        <a href="orders1.html">Cart</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button id="cartToggle" class="cart-btn" onclick="toggleCart()">
+          <svg viewBox="0 0 24 24" stroke-width="2">
+            <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45c-.16.29-.25.63-.25.96 0 1.1.9 2 2 2h8v-2h-8l1.1-2h5.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.86-1.03L18 9H8.53l-.94-2z"/>
+          </svg>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Discover Your Style</h1>
+        <p>Premium fashion for Women, Men & Kids. Shop the latest trends with easy WhatsApp ordering.</p>
+        <a href="#products" class="hero-btn">Shop Now</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=600" alt="Fashion Store">
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products-section">
+      <div class="categories">
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="all">All</button>
+          <button class="category-tab" data-category="Women">Women</button>
+          <button class="category-tab" data-category="Men">Men</button>
+          <button class="category-tab" data-category="Kids">Kids</button>
+        </div>
+      </div>
+      
+      <div id="productsGrid" class="products-grid">
+        <!-- Products rendered here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="cart-close" onclick="closeCart()">×</button>
+    </div>
+    
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45c-.16.29-.25.63-.25.96 0 1.1.9 2 2 2h8v-2h-8l1.1-2h5.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.86-1.03L18 9H8.53l-.94-2z"/>
+      </svg>
+      <p>Your cart is empty</p>
+      <a href="#" class="hero-btn" onclick="closeCart(); showCategory('all'); return false;" style="margin-top: 16px;">Start Shopping</a>
+    </div>
+    
+    <div class="cart-items"></div>
+    
+    <div class="cart-total"></div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bar">
+    <a href="#" onclick="showCategory('all'); return false;">Shop</a>
+    <a href="orders1.html">Cart</a>
+    <button class="mobile-cart-btn" onclick="toggleCart()">
+      Cart (<span id="mobileCartCount">0</span>)
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Tessa's Mall</a>
+        <p>Premium fashion for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#" onclick="showCategory('Women'); return false;">Women</a>
+        <a href="#" onclick="showCategory('Men'); return false;">Men</a>
+        <a href="#" onclick="showCategory('Kids'); return false;">Kids</a>
+        <a href="orders1.html">Cart</a>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <a href="https://wa.me/233504580903">WhatsApp Us</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Tessa's Mall. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- IMPORTANT: products.js MUST load first - it contains the products array -->
+  <script src="products.js"></script>
+  <!-- cart.js must load after products.js as it uses getProductById() -->
+  <script src="cart.js"></script>
+  <script>
+    // =====================================
+    // SHOP PAGE FUNCTIONS
+    // =====================================
+    
+    // Console debugging - Confirm renderProducts is being called
+    console.log('%c🚀 Initializing Shop Page', 'color: #3498db; font-size: 14px; font-weight: bold;');
+    console.log('products defined:', typeof products !== 'undefined');
+    console.log('getProductById function:', typeof getProductById);
+    console.log('renderProducts function:', typeof renderProducts);
+    
+    let currentCategory = 'all';
+    
+    // Render products
+    function renderProducts(category = 'all') {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) {
+        console.error('productsGrid element not found!');
+        return;
+      }
+      
+      // Debug: Check if products array exists
+      if (!products) {
+        console.error('Products array is not defined! Ensure products.js loaded first.');
+        grid.innerHTML = '<p style="text-align:center;padding:40px;">Loading products...</p>';
+        return;
+      }
+      
+      console.log(`Rendering products for category: ${category}`);
+      console.log('Total products to render:', products.length);
+      
+      const filtered = category === 'all' 
+        ? products 
+        : products.filter(p => p.category === category);
+      
+      console.log('Filtered products count:', filtered.length);
+      
+      // Debug: Check first product image
+      if (filtered.length > 0) {
+        console.log('First product image:', filtered[0].image);
+      }
+      
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div class="product-image">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23f0f0f0%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2212%22>No Image</text></svg>';">
+            <span class="category-badge">${p.category}</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">${p.name}</h3>
+            <p class="product-price">${formatPrice(p.price)}</p>
+            <button class="add-cart-btn" onclick="handleAddToCart('${p.id}')">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+      
+      console.log('%c✅ Products rendered successfully!', 'color: #27ae60; font-weight: bold;');
+    }
+    
+    // Handle add to cart
+    function handleAddToCart(productId) {
+      console.log('Adding to cart product ID:', productId);
+      addToCart(productId);
+    }
+    
+    // Category filtering
+    function showCategory(category) {
+      currentCategory = category;
+      renderProducts(category);
+      
+      // Update tab states
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.category === category);
+      });
+      
+      // Update nav states
+      document.querySelectorAll('.nav a').forEach(link => {
+        if (link.dataset.category) {
+          link.classList.toggle('active', link.dataset.category === category);
+        }
+      });
+      
+      // Scroll to products
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // =====================================
+    // INITIALIZATION
+    // =====================================
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOM fully loaded, initializing...');
+      
+      // Debug: Verify products are available
+      if (typeof products !== 'undefined' && products.length > 0) {
+        console.log('✅ Products available:', products.length);
+        renderProducts();
+      } else {
+        console.error('❌ Products not available when DOM loaded!');
+      }
+      
+      updateAllCartUI();
+      
+      // Category tabs
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.addEventListener('click', () => showCategory(tab.dataset.category));
+      });
+      
+      // Nav links
+      document.querySelectorAll('.nav a').forEach(link => {
+        if (link.dataset.category) {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            showCategory(link.dataset.category);
+          });
+        }
+      });
+      
+      // Close cart on overlay click
+      document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+      
+      console.log('%c🎉 Shop initialization complete!', 'color: #9b59b6; font-weight: bold;');
+    });
+    
+    // Expose functions
+    window.showCategory = showCategory;
+  </script>
+</body>
+</html>
+

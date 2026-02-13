@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Review — Tessa's Mall</title>
+  <meta name="description" content="Review your order and checkout via WhatsApp at Tessa's Mall.">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Orders Page Specific Styles */
+    .orders-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .orders-header {
+      margin-bottom: 32px;
+    }
+    
+    .orders-header h1 {
+      margin-bottom: 8px;
+    }
+    
+    .orders-header .muted {
+      color: var(--text-muted);
+    }
+    
+    .empty-orders {
+      text-align: center;
+      padding: 80px 20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .empty-orders svg {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 24px;
+      opacity: 0.4;
+    }
+    
+    .empty-orders h2 {
+      margin-bottom: 8px;
+    }
+    
+    .empty-orders .muted {
+      margin-bottom: 24px;
+    }
+    
+    .orders-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+    }
+    
+    @media (max-width: 900px) {
+      .orders-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .order-items-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .order-items-section h2 {
+      margin-bottom: 20px;
+      font-size: 1.25rem;
+    }
+    
+    .order-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .order-item-row {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 16px;
+      padding: 16px;
+      background: var(--cream);
+      border-radius: 8px;
+    }
+    
+    @media (max-width: 600px) {
+      .order-item-row {
+        grid-template-columns: 80px 1fr;
+      }
+      .order-item-actions {
+        grid-column: 1 / -1;
+        flex-direction: row !important;
+        justify-content: space-between;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+    }
+    
+    .order-item-row img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    
+    .order-item-details h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    
+    .order-item-details .category-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    
+    .order-item-details p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .order-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .qty-controls button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+      background: var(--white);
+    }
+    
+    .qty-controls button:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    
+    .qty-controls span {
+      min-width: 32px;
+      text-align: center;
+      font-weight: 600;
+    }
+    
+    .item-subtotal {
+      font-weight: 700;
+      color: var(--pink);
+    }
+    
+    .orders-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .clear-cart-btn {
+      padding: 14px 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      background: var(--white);
+    }
+    
+    .clear-cart-btn:hover {
+      border-color: #e74c3c;
+      color: #e74c3c;
+    }
+    
+    .continue-shopping-btn {
+      flex: 1;
+      padding: 14px 24px;
+      background: var(--pink);
+      color: var(--white);
+      border-radius: 8px;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    
+    .continue-shopping-btn:hover {
+      background: var(--pink-dark);
+    }
+    
+    /* Checkout Section */
+    .checkout-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .checkout-summary {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+-summary h3 {
+    
+    .checkout      margin-bottom: 16px;
+    }
+    
+    .checkout-summary .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+    
+    .checkout-summary .summary-row.total {
+      border-top: 2px solid var(--border);
+      margin-top: 8px;
+      padding-top: 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    
+    .customer-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .customer-form h3 {
+      margin-bottom: 16px;
+    }
+    
+    .customer-form .form-group {
+      margin-bottom: 16px;
+    }
+    
+    .customer-form label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    
+    .customer-form input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    
+    .customer-form input:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+    }
+    
+    .whatsapp-btn:hover {
+      background: #1ebc57;
+    }
+    
+    .whatsapp-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    
+    /* Mobile bottom bar override */
+    .mobile-bar {
+      display: none !important;
+    }
+    
+    body {
+      padding-bottom: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Tessa's Mall</a>
+      
+      <nav class="nav">
+        <a href="index.html">Shop</a>
+        <a href="orders1.html" class="active">Cart</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button id="cartToggle" class="cart-btn" onclick="toggleCart()">
+          <svg viewBox="0 0 24 24" stroke-width="2">
+            <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45c-.16.29-.25.63-.25.96 0 1.1.9 2 2 2h8v-2h-8l1.1-2h5.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.86-1.03L18 9H8.53l-.94-2z"/>
+          </svg>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="orders-page">
+      <div class="orders-header">
+        <h1>Order Review</h1>
+        <p class="muted">Review your items and complete your order via WhatsApp</p>
+      </div>
+      
+      <div id="ordersContent">
+        <!-- Orders content rendered by cart.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="cart-close" onclick="closeCart()">×</button>
+    </div>
+    
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45c-.16.29-.25.63-.25.96 0 1.1.9 2 2 2h8v-2h-8l1.1-2h5.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.86-1.03L18 9H8.53l-.94-2z"/>
+      </svg>
+      <p>Your cart is empty</p>
+      <a href="index.html" class="hero-btn" style="margin-top: 16px;">Start Shopping</a>
+    </div>
+    
+    <div class="cart-items"></div>
+    
+    <div class="cart-total"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Tessa's Mall</a>
+        <p>Premium fashion for everyone.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Tessa's Mall. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- IMPORTANT: products.js MUST load first - it contains the products array -->
+  <script src="products.js"></script>
+  <!-- cart.js must load after products.js as it uses getProductById() -->
+  <script src="cart.js"></script>
+</body>
+</html>
+
