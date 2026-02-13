@@ -9,14 +9,14 @@ const products = [
     id: "W001",
     name: "Floral Summer Dress",
     price: 180,
-    image: "images/test1.jpeg",
+    image: "test1.jpeg",
     category: "Women"
   },
   {
     id: "W002",
     name: "Elegant Evening Gown",
     price: 320,
-    image: "images/test2.jpg",
+    image: "test2.jpg",
     category: "Women"
   },
   {
